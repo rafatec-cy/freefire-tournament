@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción - Torneo Free Fire</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        /* Additional styles for registration form */
+        .registration-page {
+            min-height: 100vh;
+            background: var(--gradient-hero);
+            padding: var(--spacing-lg) 0;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: var(--spacing-md);
+            padding: 0.8rem 1.5rem;
+            font-family: var(--font-heading);
+            color: var(--color-white);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all var(--transition-normal);
+        }
+
+        .back-button:hover {
+            background: var(--color-red-primary);
+            border-color: var(--color-red-primary);
+            transform: translateX(-5px);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(26, 26, 26, 0.9);
+            border: 2px solid rgba(255, 46, 46, 0.3);
+            border-radius: 20px;
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-elevation);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-header h1 {
+            font-family: var(--font-accent);
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            background: var(--gradient-red);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .form-header p {
+            color: var(--color-gray-light);
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-white);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .form-group label .required {
+            color: var(--color-red-primary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--color-white);
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all var(--transition-normal);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-red-primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(255, 46, 46, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: var(--color-gray-medium);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+
+
+        .error-message {
+            display: none;
+            margin-top: var(--spacing-xs);
+            padding: var(--spacing-sm);
+            background: rgba(255, 46, 46, 0.1);
+            border-left: 3px solid var(--color-red-primary);
+            border-radius: 5px;
+            color: var(--color-red-hover);
+            font-size: 0.9rem;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: var(--spacing-md);
+            padding: 1.2rem;
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--color-white);
+            background: var(--gradient-red);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: 0 10px 30px rgba(255, 46, 46, 0.4);
+        }
+
+        .submit-button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: var(--glow-red);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .submit-button .spinner {
+            display: none;
+            margin-left: 0.5rem;
+        }
+
+        .submit-button.loading .spinner {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--color-black-light);
+            border: 2px solid var(--color-gold-primary);
+            border-radius: 20px;
+            padding: var(--spacing-lg);
+            max-width: 500px;
+            text-align: center;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            color: var(--color-gold-primary);
+            margin-bottom: var(--spacing-md);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .modal-title {
+            font-family: var(--font-accent);
+            font-size: 2rem;
+            color: var(--color-gold-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .modal-text {
+            color: var(--color-gray-light);
+            font-size: 1rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .modal-number {
+            font-family: var(--font-accent);
+            font-size: 3rem;
+            color: var(--color-red-primary);
+            margin: var(--spacing-md) 0;
+        }
+
+        .modal-button {
+            padding: 1rem 2rem;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--color-black-deep);
+            background: var(--gradient-gold);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .modal-button:hover {
+            transform: scale(1.05);
+            box-shadow: var(--glow-gold);
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: var(--spacing-md);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="registration-page">
+        <div class="container">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Volver al Inicio
+            </a>
+
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>FORMULARIO DE INSCRIPCIÓN</h1>
+                    <p>Completa todos los campos para confirmar tu participación</p>
+                </div>
+
+                <form id="registrationForm">
+                    <!-- Nombre Completo -->
+                    <div class="form-group">
+                        <label for="nombreCompleto">
+                            Nombre Completo <span class="required">*</span>
+                        </label>
+                        <input type="text" id="nombreCompleto" name="nombreCompleto" placeholder="Ej: Juan Pérez García"
+                            required>
+                        <div class="error-message" id="errorNombre"></div>
+                    </div>
+
+                    <!-- ID Free Fire -->
+                    <div class="form-group">
+                        <label for="idFreeFire">
+                            ID de Free Fire <span class="required">*</span>
+                        </label>
+                        <input type="text" id="idFreeFire" name="idFreeFire" placeholder="Ej: 1234567890"
+                            pattern="[0-9]+" required>
+                        <div class="error-message" id="errorID"></div>
+                    </div>
+
+                    <!-- Nombre en el Juego -->
+                    <div class="form-group">
+                        <label for="nombreJuego">
+                            Nombre en el Juego <span class="required">*</span>
+                        </label>
+                        <input type="text" id="nombreJuego" name="nombreJuego" placeholder="Ej: ProGamer123" required>
+                        <div class="error-message" id="errorNombreJuego"></div>
+                    </div>
+
+                    <!-- WhatsApp -->
+                    <div class="form-group">
+                        <label for="whatsapp">
+                            Número de WhatsApp <span class="required">*</span>
+                        </label>
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej: +573001234567 o 3001234567"
+                            required>
+                        <div class="error-message" id="errorWhatsApp"></div>
+                    </div>
+
+
+
+
+
+                    <!-- Partida Selection -->
+                    <div class="form-group">
+                        <label for="partidaSelect">
+                            Partida (Horario) <span class="required">*</span>
+                        </label>
+                        <select id="partidaSelect" name="partida_id" required>
+                            <option value="">Cargando partidas...</option>
+                        </select>
+                        <div class="error-message" id="errorPartida"></div>
+                        <div id="partidaInfo" class="partida-info"
+                            style="display: none; margin-top: 10px; font-weight: bold;">
+                            <i class="fas fa-info-circle"></i> <span id="cuposText"></span>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-button" id="submitBtn">
+                        <span>CONFIRMAR INSCRIPCIÓN</span>
+                        <i class="fas fa-spinner spinner"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="modal-title">¡INSCRIPCIÓN EXITOSA!</h2>
+            <p class="modal-text">Tu número de inscripción es:</p>
+            <div class="modal-number" id="registrationNumber">#0000</div>
+            <p class="modal-text">Recibirás más información por WhatsApp pronto.</p>
+            <button class="modal-button" id="closeModal">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/registro.js"></script>
+</body>
+
+</html>

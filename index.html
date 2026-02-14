@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneo Free Fire - Inscripciones</title>
+    <meta name="description"
+        content="Inscríbete en el torneo más grande de Free Fire. Premios en efectivo y emoción garantizada.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="container">
+            <div class="hero-content">
+                <!-- Logo/Badge -->
+                <div class="tournament-badge">
+                    <div class="badge-glow"></div>
+                    <i class="fas fa-fire-alt"></i>
+                </div>
+
+                <!-- Title -->
+                <h1 class="tournament-title">
+                    <span class="title-main">TORNEO FREE FIRE</span>
+                    <span class="title-sub">CHAMPIONS LEAGUE</span>
+                </h1>
+
+                <!-- Quote Counter -->
+                <div class="quota-counter">
+                    <div class="quota-label">CUPOS DISPONIBLES</div>
+                    <div class="quota-number">
+                        <span id="currentQuota">0</span>
+                        <span class="quota-separator">/</span>
+                        <span id="maxQuota">50</span>
+                    </div>
+                </div>
+
+                <!-- Prize Cards -->
+                <div class="prizes-grid">
+                    <div class="prize-card winner">
+                        <div class="prize-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="prize-label">Premio Ganador</div>
+                        <div class="prize-amount">$30.000</div>
+                        <div class="prize-currency">COP</div>
+                    </div>
+
+                    <div class="prize-card kill">
+                        <div class="prize-icon">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <div class="prize-label">Por Kill</div>
+                        <div class="prize-amount">$4.000</div>
+                        <div class="prize-currency">COP</div>
+                    </div>
+
+                    <div class="prize-card entry">
+                        <div class="prize-icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="prize-label">Inscripción</div>
+                        <div class="prize-amount">$6.000</div>
+                        <div class="prize-currency">COP</div>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <a href="#partidas" class="cta-button scroll-btn">
+                    <span class="btn-text">VER PARTIDAS</span>
+                    <span class="btn-icon"><i class="fas fa-arrow-down"></i></span>
+                    <div class="btn-glow"></div>
+                </a>
+
+                <div class="cta-note">
+                    <i class="fas fa-info-circle"></i>
+                    Selecciona tu horario preferido
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Partidas Section -->
+    <section class="partidas-section" id="partidas">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon"><i class="fas fa-clock"></i></span>
+                PARTIDAS DISPONIBLES
+            </h2>
+
+            <div class="tournament-date-display" id="tournamentDateContainer">
+                <i class="far fa-calendar-alt"></i> <span id="publicDateDisplay">Cargando fecha...</span>
+            </div>
+
+            <p class="section-subtitle">Selecciona tu horario preferido - 50 cupos por partida</p>
+
+            <div class="partidas-grid" id="partidasGrid">
+                < div class="loading-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Cargando partidas...</p>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon"><i class="fas fa-info-circle"></i></span>
+                INFORMACIÓN DEL TORNEO
+            </h2>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Premio Mayor</h3>
+                    <p>$30.000 COP para el ganador</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3>Bonificación</h3>
+                    <p>$4.000 COP por cada kill</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Horarios</h3>
+                    <p>7:00 PM - 10:00 PM (Cada 30 min)</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Capacidad</h3>
+                    <p>50 jugadores por partida</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon"><i class="fas fa-clipboard-list"></i></span>
+                CÓMO PARTICIPAR
+            </h2>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Selecciona la Partida</h3>
+                        <p>Elige el horario que mejor te acomode</p>
+                    </div>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Contacta por WhatsApp</h3>
+                        <p>Click en el botón verde y confirma tu pago</p>
+                    </div>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Completa el Registro</h3>
+                        <p>Llena tus datos en el formulario</p>
+                    </div>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>¡A Jugar!</h3>
+                        <p>Espera la fecha y demuestra tu habilidad</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-fire-alt"></i>
+                    <span>FF Tournament</span>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#" class="social-link">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="admin.html" class="admin-link">
+                        <i class="fas fa-user-shield"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Torneo Free Fire. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

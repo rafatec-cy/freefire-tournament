@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administrador - Torneo Free Fire</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .admin-page {
+            min-height: 100vh;
+            background: var(--gradient-hero);
+            padding: var(--spacing-md) 0;
+        }
+
+        .login-container {
+            max-width: 450px;
+            margin: 5rem auto;
+            background: rgba(26, 26, 26, 0.9);
+            border: 2px solid var(--color-gold-primary);
+            border-radius: 20px;
+            padding: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .login-icon {
+            font-size: 4rem;
+            color: var(--color-gold-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .login-title {
+            font-family: var(--font-accent);
+            font-size: 2rem;
+            color: var(--color-white);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: var(--spacing-sm);
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--color-white);
+            font-size: 1rem;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--color-gold-primary);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-gold);
+            border: none;
+            border-radius: 10px;
+            color: var(--color-black-deep);
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-gold);
+        }
+
+        .error-login {
+            display: none;
+            margin-top: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            background: rgba(255, 46, 46, 0.1);
+            border-left: 3px solid var(--color-red-primary);
+            border-radius: 5px;
+            color: var(--color-red-hover);
+        }
+
+        .error-login.active {
+            display: block;
+        }
+
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 15px;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .admin-title {
+            font-family: var(--font-accent);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--color-gold-primary);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-gold);
+            color: var(--color-black-deep);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-danger {
+            background: var(--gradient-red);
+            color: var(--color-white);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .stat-card {
+            padding: var(--spacing-md);
+            background: rgba(26, 26, 26, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-card.total .stat-icon {
+            color: var(--color-gold-primary);
+        }
+
+        .stat-card.available .stat-icon {
+            color: #4ade80;
+        }
+
+        .stat-card.filled .stat-icon {
+            color: var(--color-red-primary);
+        }
+
+        .stat-value {
+            font-family: var(--font-accent);
+            font-size: 3rem;
+            color: var(--color-white);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--color-gray-light);
+            margin-top: var(--spacing-xs);
+        }
+
+        .search-bar {
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .partida-filter {
+            padding: 1rem;
+            background: rgba(26, 26, 26, 0.9);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            color: var(--color-white);
+            font-size: 1rem;
+            min-width: 200px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .partida-filter:focus {
+            outline: none;
+            border-color: var(--color-gold-primary);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 1rem;
+            background: rgba(26, 26, 26, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--color-white);
+            font-size: 1rem;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--color-gold-primary);
+        }
+
+        .table-container {
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 15px;
+            overflow-x: auto;
+            padding: var(--spacing-md);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            text-align: left;
+            padding: var(--spacing-sm);
+            border-bottom: 2px solid var(--color-red-primary);
+            color: var(--color-gold-primary);
+        }
+
+        tbody td {
+            padding: var(--spacing-sm);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-white);
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 46, 46, 0.05);
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            margin-right: 0.3rem;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: var(--spacing-lg);
+            color: var(--color-gray-medium);
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .table-container {
+                font-size: 0.9rem;
+            }
+
+            thead th,
+            tbody td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-page">
+        <div class="container">
+            <!-- Login Section -->
+            <div class="login-container" id="loginSection">
+                <div class="login-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h1 class="login-title">PANEL DE ADMINISTRADOR</h1>
+                <form class="login-form" id="loginForm">
+                    <input type="email" id="adminEmail" placeholder="Correo electrónico" required>
+                    <input type="password" id="adminPassword" placeholder="Contraseña" required>
+                    <button type="submit" class="login-button">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </button>
+                </form>
+                <div class="error-login" id="errorLogin"></div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div class="dashboard" id="dashboardSection">
+                <!-- Header -->
+                <div class="admin-header">
+                    <h1 class="admin-title">
+                        <i class="fas fa-trophy"></i> INSCRITOS AL TORNEO
+                    </h1>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" id="exportExcel">
+                            <i class="fas fa-file-excel"></i> Exportar Excel
+                        </button>
+                        <button class="btn btn-secondary" id="refreshData">
+                            <i class="fas fa-sync-alt"></i> Actualizar
+                        </button>
+                        <button class="btn btn-danger" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Date Management -->
+                <div class="date-management-card">
+                    <div class="date-header">
+                        <div class="current-date-info">
+                            <span class="date-label">Fecha del Torneo:</span>
+                            <span class="date-value" id="tournamentDateDisplay">Cargando...</span>
+                        </div>
+                        <button id="toggleDateEdit" class="btn-icon-only"><i class="fas fa-edit"></i></button>
+                    </div>
+
+                    <div class="date-edit-controls" id="dateEditControls" style="display: none;">
+                        <input type="date" id="newTournamentDate">
+                        <button id="saveDateBtn" class="btn-small primary">Guardar Fecha</button>
+                        <button id="nextDayBtn" class="btn-small secondary">Siguiente Día >></button>
+                    </div>
+
+                    <div class="date-actions">
+                        <button id="clearOldDataBtn" class="btn-small danger-outline">
+                            <i class="fas fa-trash-alt"></i> Limpiar datos antiguos
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card total">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value" id="totalRegistrations">0</div>
+                        <div class="stat-label">Total Inscritos</div>
+                    </div>
+
+                    <div class="stat-card available">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value" id="availableQuota">50</div>
+                        <div class="stat-label">Cupos Disponibles</div>
+                    </div>
+
+                    <div class="stat-card filled">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-value" id="percentFilled">0%</div>
+                        <div class="stat-label">Ocupación</div>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="search-bar">
+                    <select id="partidaFilter" class="partida-filter">
+                        <option value="">Cargando...</option>
+                    </select>
+                    <input type="text" id="searchInput"
+                        placeholder="🔍 Buscar por nombre, ID de Free Fire o nombre en el juego...">
+                </div>
+
+                <!-- Table -->
+                <div class="table-container">
+                    <table id="registrationsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre Completo</th>
+                                <th>ID Free Fire</th>
+                                <th>Nombre en Juego</th>
+                                <th>WhatsApp</th>
+                                <th>Horario</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="7" class="no-data">
+                                    <i class="fas fa-spinner fa-spin"></i> Cargando datos...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+
+    <!-- Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
